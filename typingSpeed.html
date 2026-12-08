@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test Game</title>
+    <link rel="stylesheet" href="css/master.css" />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@200;300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="game">
+      <div class="name">Typing Speed Test Game</div>
+      <div class="container">
+        <div class="message">
+          You Are Playing Now <span class="lvl"> </span>Level & You Here
+          <span class="seconds"></span>Seconds To Type The Word
+        </div>
+        <div class="radioBox">
+          <label for="easy">
+            <input id="easy" type="radio" name="lvl" value="Easy" /> Easy</label
+          >
+          <label for="normal">
+            <input id="normal" type="radio" name="lvl" checked  value="Normal"/>Normal</label
+          >
+          <label for="hard">
+            <input id="hard" type="radio" name="lvl" value="Hard" /> Hard</label
+          >
+        </div>
+        <div class="start">Start Playing</div>
+        <div class="the-word"></div>
+        <input type="text" class="input" />
+        <div class="upcoming-words">Words Will Show Here</div>
+        <div class="control">
+          <div class="time">
+            Time left: <span class="time-left"></span>Seconds
+          </div>
+          <div class="score">
+            Score: <span class="got">0</span> from <span class="total"></span>
+          </div>
+        </div>
+        <div class="finish"></div>
+      </div>
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
