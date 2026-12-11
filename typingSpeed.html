@@ -5,8 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Typing Speed Test Game</title>
-    <link rel="stylesheet" href="css/master.css" />
     <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/master.css" />
     <link rel="stylesheet" href="css/all.min.css" />
     <link rel="preconnect" href="https://fonts.gstatic.com" />
     <link
@@ -15,6 +15,24 @@
     />
   </head>
   <body>
+    <div class="modes">
+      <div class="speed-test-mode">
+        <button class="btnGame">Speed Test Mode</button>
+        <div class="imgBox">
+          <img class="img" src="imgs/speed-typer-320x200.webp" alt="" />
+        </div>
+      </div>
+      <div class="classic-mode">
+        <button class="btnGame">Classic Mode</button>
+        <div class="imgBox">
+          <img
+            class="img"
+            src="imgs/typing-speed-test-guide-320x200.webp"
+            alt=""
+          />
+        </div>
+      </div>
+    </div>
     <div class="game">
       <div class="name">Typing Speed Test Game</div>
       <div class="container">
@@ -27,7 +45,13 @@
             <input id="easy" type="radio" name="lvl" value="Easy" /> Easy</label
           >
           <label for="normal">
-            <input id="normal" type="radio" name="lvl" checked  value="Normal"/>Normal</label
+            <input
+              id="normal"
+              type="radio"
+              name="lvl"
+              checked
+              value="Normal"
+            />Normal</label
           >
           <label for="hard">
             <input id="hard" type="radio" name="lvl" value="Hard" /> Hard</label

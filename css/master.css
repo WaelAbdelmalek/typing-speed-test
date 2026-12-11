@@ -1,124 +1,418 @@
 :root {
   --main-Color: #2196f3;
+  --secondary-Color: #009688;
+  --dark-Color: #004176;
+  --background-Color: #eee;
+  --white: #fff;
+  --text-Color: #333;
+  --border-Radius: 8px;
+  --transition: 0.3s ease;
 }
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Work Sans", sans-serif;
+  background-color: var(--background-Color);
+  color: var(--text-Color);
+}
+
 .game {
-  background-color: #eee;
+  background-color: var(--background-Color);
   min-height: 100vh;
 }
+
 .container {
   margin: auto;
-  max-width: 600px;
+  width: calc(100% - 40px);
+  max-width: 1000px;
 }
+
 .name {
   background-color: var(--main-Color);
-  color: white;
+  color: var(--white);
   padding: 20px;
   font-size: 25px;
   text-align: center;
   font-weight: bold;
 }
+
 .message {
-  background-color: white;
+  background-color: var(--white);
   padding: 15px;
   margin: 15px 0;
-  border-radius: 6px;
+  border-radius: var(--border-Radius);
   text-align: center;
+  line-height: 1.8;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
 }
+
 .message span {
   font-weight: bold;
-  color: #009688;
+  color: var(--secondary-Color);
 }
+
 .message span::before {
   content: "[ ";
 }
+
 .message span::after {
   content: " ]";
 }
+
+.message .lvl {
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.message .lvl:hover {
+  color: var(--main-Color);
+}
+
+.radioBox {
+  display: none;
+  width: fit-content;
+  margin: 10px auto;
+  padding: 12px 20px;
+  background-color: var(--white);
+  border-radius: var(--border-Radius);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 8%);
+}
+
+.radioBox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.radioBox input {
+  accent-color: var(--main-Color);
+  cursor: pointer;
+}
+
 .start {
-  background-color: #009688;
+  background-color: var(--secondary-Color);
   font-size: 20px;
   font-weight: bold;
   text-align: center;
-  color: white;
+  color: var(--white);
   cursor: pointer;
   padding: 20px;
+  border-radius: var(--border-Radius);
+  transition: var(--transition);
+  user-select: none;
 }
+
+.start:hover {
+  background-color: #00796b;
+  transform: translateY(-2px);
+}
+
 .the-word {
   text-align: center;
   font-weight: bold;
   font-size: 60px;
   color: var(--main-Color);
   user-select: none;
+  overflow-wrap: anywhere;
+  margin: 20px 0;
 }
+
 .input {
   margin: 15px auto;
-  width: calc(100% - 30px);
+  width: 100%;
   display: block;
   padding: 15px;
   border: 3px solid var(--main-Color);
   font-size: 20px;
   text-align: center;
   text-transform: capitalize;
-  border-radius: 6px;
+  border-radius: var(--border-Radius);
   caret-color: var(--main-Color);
+  transition: var(--transition);
 }
+
 .input:focus {
   outline: none;
+  border-color: var(--secondary-Color);
+  box-shadow: 0 0 0 4px rgb(0 150 136 / 12%);
 }
+
+.input:disabled {
+  background-color: #e5e5e5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
 .upcoming-words {
-  background-color: white;
+  background-color: var(--white);
   margin: 15px 0;
   padding: 15px;
   flex-wrap: wrap;
   justify-content: center;
   display: flex;
+  gap: 5px;
+  border-radius: var(--border-Radius);
+  min-height: 55px;
 }
+
 .upcoming-words div {
   background-color: var(--main-Color);
-  color: white;
+  color: var(--white);
   font-weight: bold;
   margin: 4px;
-  padding: 10px;
+  padding: 10px 14px;
   border-radius: 6px;
+  transition: var(--transition);
 }
+
+.upcoming-words div:hover {
+  background-color: var(--dark-Color);
+  transform: translateY(-2px);
+}
+
 .control {
   display: flex;
   justify-content: space-between;
-  background-color: white;
+  align-items: center;
+  gap: 15px;
+  background-color: var(--white);
   padding: 15px;
-  border-radius: 6px;
+  border-radius: var(--border-Radius);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
 }
+
 .control span {
   font-weight: bold;
-  color: #009688;
+  color: var(--secondary-Color);
 }
+
 .finish {
   font-weight: bold;
-  font-size: 40px;
+  font-size: 30px;
   text-align: center;
-  padding: 15px;
+  padding: 20px 15px;
 }
+
 .finish .good {
   color: var(--main-Color);
 }
+
 .finish .bad {
-  color: red;
+  color: #e53935;
 }
-.radioBox {
-  position: relative;
-  width: 40px;
-  color: black;
-  left: 200px;
-  display: none;
+
+.finish .done {
+  background-color: var(--white);
+  padding: 20px;
+  border-radius: var(--border-Radius);
+  font-size: 18px;
+  line-height: 2;
+  margin: 15px auto;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 6%);
 }
-/* }
-radioBox div {
-  margin: 5px;
-  display: flex;
+
+.finish .done span {
+  display: block;
 }
-.chose-lvl div input {
-  margin: 5px;
-}*/
-.message .lvl {
+
+.scoreSpan {
+  color: var(--main-Color);
+}
+
+.currncySpan {
+  color: var(--secondary-Color);
+}
+
+.speedSpan {
+  color: var(--dark-Color);
+}
+
+.wrongsSpan {
+  color: #e53935;
+}
+
+.btnAgain,
+.btnHomePage {
+  border: none;
+  padding: 12px 25px;
+  margin: 8px;
+  border-radius: var(--border-Radius);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
+  transition: var(--transition);
+}
+
+.btnAgain {
+  background-color: var(--secondary-Color);
+}
+
+.btnHomePage {
+  background-color: var(--main-Color);
+}
+
+.btnAgain:hover {
+  background-color: #00796b;
+  transform: translateY(-2px);
+}
+
+.btnHomePage:hover {
+  background-color: var(--dark-Color);
+  transform: translateY(-2px);
+}
+
+.modes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+.modes .speed-test-mode,
+.modes .classic-mode {
+  width: 50%;
+  max-width: 450px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column-reverse;
+  gap: 15px;
+}
+
+.modes .speed-test-mode .btnGame,
+.modes .classic-mode .btnGame {
+  text-align: center;
+  margin: 10px auto;
+  display: block;
+  width: 70%;
+  border: none;
+  padding: 14px 15px;
+  border-radius: var(--border-Radius);
+  cursor: pointer;
+  background-color: var(--main-Color);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.modes .speed-test-mode .btnGame:hover,
+.modes .classic-mode .btnGame:hover {
+  background-color: var(--dark-Color);
+  transform: translateY(-3px);
+}
+
+.modes .classic-mode .imgBox,
+.modes .speed-test-mode .imgBox {
+  border-radius: var(--border-Radius);
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 5px 15px rgb(0 0 0 / 10%);
+}
+
+.img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.modes .speed-test-mode .btnGame:hover + .imgBox .img,
+.modes .classic-mode .btnGame:hover + .imgBox .img {
+  transform: scale(1.1) rotate(2deg);
+}
+
+@media (max-width: 768px) {
+  .modes {
+    gap: 25px;
+    padding: 25px;
+  }
+
+  .modes .speed-test-mode,
+  .modes .classic-mode {
+    width: 50%;
+  }
+
+  .modes .speed-test-mode .btnGame,
+  .modes .classic-mode .btnGame {
+    width: 90%;
+    font-size: 16px;
+  }
+
+  .the-word {
+    font-size: 45px;
+  }
+
+  .finish {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 550px) {
+  .modes {
+    flex-direction: column;
+    justify-content: center;
+    gap: 35px;
+    padding: 25px 20px;
+  }
+
+  .modes .speed-test-mode,
+  .modes .classic-mode {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .modes .speed-test-mode .btnGame,
+  .modes .classic-mode .btnGame {
+    width: 85%;
+  }
+
+  .name {
+    font-size: 21px;
+    padding: 17px;
+  }
+
+  .message {
+    font-size: 14px;
+  }
+
+  .the-word {
+    font-size: 38px;
+  }
+
+  .input {
+    font-size: 18px;
+    padding: 13px;
+  }
+
+  .control {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .finish {
+    font-size: 22px;
+  }
+
+  .finish .done {
+    font-size: 15px;
+  }
+
+  .radioBox {
+    width: 100%;
+    text-align: center;
+  }
 }
